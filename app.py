@@ -6,6 +6,9 @@ import yfinance as yf
 import plotly.express as px
 from portfolio import render_portfolio
 from dashboard import render_dashboard
+from risk import render_risk
+from forecast import render_forecast
+from ai_assistant import render_ai_assistant
 
 # Application configuration
 st.set_page_config(
@@ -36,6 +39,7 @@ page = st.sidebar.radio(
         "Stock Analysis",
         "My Portfolio",
         "Risk Analysis",
+        "AI Forecasting",
         "AI Assistant"
     ]
 )
@@ -231,22 +235,23 @@ elif page == "My Portfolio":
 
 elif page == "Risk Analysis":
 
-    st.title("Portfolio Risk Analysis")
-    st.info("Risk analytics coming soon.")
+    render_risk()
 
 # ==========================
 # AI ASSISTANT
 # ==========================
 
+elif page == "AI Forecasting":
+
+    render_forecast()
+
 elif page == "AI Assistant":
 
-    st.title("AI Investment Assistant")
-    st.info("AI integration coming soon.")
+    render_ai_assistant()
 
 # Application footer
 st.divider()
 
 st.caption(
-    "PortfolioIQ v0.4.0 | "
-    "Educational and research purposes only."
+    "PortfolioIQ v0.7.0 | "
 )
